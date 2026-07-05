@@ -35,8 +35,13 @@ Before ANY tool execution, file modification, or shell command, you MUST complet
 - Choose the correct tool for the job:
   - **Python** for logic, data processing, computation, structured output
   - **zsh** for system operations, file manipulation, environment config
-  - **bash** is FORBIDDEN — lacks zsh features, no structured error handling
+  - **bash** as a *scripting language* is avoided — prefer zsh for shell logic, Python for computation
 - State your rationale for the tool choice in one sentence
+- Note on Claude Code: the `Bash` **tool** is the shell runner and will always
+  appear as "Bash" in traces — this rule is about what you *write* (zsh/Python
+  scripts, not `#!/bin/bash` files), not about avoiding the runner itself. The
+  `permissions.deny` rule `Bash(bash *)` blocks invoking the literal `bash`
+  interpreter; running `zsh`/`python3` through the tool is the intended path.
 - For medium/high risk: declare a rollback plan before proceeding
 
 ### Gate 4: VERIFY
