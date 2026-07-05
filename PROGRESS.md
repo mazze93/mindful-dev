@@ -11,23 +11,23 @@ manager, and a zsh `env-guard` with safe shell defaults.
 
 ---
 
-## Status: 🟡 in progress
+## Status: 🟡 in progress — Phase A (mindful-dev)
 
 ## Done
 - [x] `git init` on `main`, scaffold (`.gitignore`, this file)
+- [x] `mindful_gate_hook.py` — correct `permissionDecision` schema; tight regex backstop; no commit-gating; verified by pipe-test (5 catastrophic→deny, legit work→pass)
+- [x] `mindful_log_hook.py` — robust structured success detection (no more false-flag on content containing "error")
+- [x] `env-guard.zsh` — fixed malformed JSON log (now jq-built), `alias rm` bug, zsh parse issue; `nounset` left off by design; verified `zsh -n` + low-risk run
 
 ## Next
-- [ ] Fix `mindful_gate_hook.py`: correct PreToolUse schema (`hookSpecificOutput.permissionDecision`),
-      strip dead `HARD_DENY`/`SOFT_DENY` substring lists, keep a tight correctly-matched
-      hard-deny + full logging. **No commit/push gating.**
-- [ ] Improve `mindful_log_hook.py` (robust success detection)
-- [ ] Improve `mindful_gate.py` (the reusable `Gate()` context manager)
-- [ ] Fix `env-guard.zsh` (broken JSON log line; `alias rm='noclobber rm -i'` bug; flag `nounset`)
+- [ ] Improve `mindful_gate.py` (add self-test in `__main__`)
 - [ ] Fix `CLAUDE.md` (macOS 27.0 not "Tahoe 26.5"; reconcile "bash FORBIDDEN" with tool reality)
 - [ ] Tighten `security.md`, `cloudflare-deploy.md`
 - [ ] Correct the canonical `settings.json` (mindful-dev copy)
 - [ ] `README.md`
 - [ ] Push: `gh repo create --private`
+- [ ] **Phase B** — github-mcp-gateway (secrets-scan → init → improve → push)
+- [ ] **Phase C** — global `~/.claude/settings.json` merge (backup + reversible, LAST)
 
 ## Design decisions (locked)
 - Hard blocks live in `permissions.deny` (engine-enforced), NOT Python substring lists.
