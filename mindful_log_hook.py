@@ -17,6 +17,13 @@ from pathlib import Path
 LOG_DIR = Path.home() / ".local" / "state" / "mindful-gate"
 LOG_FILE = LOG_DIR / "gate-trail.jsonl"
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+try:
+    from mindful_redact import redact
+except Exception:
+    def redact(text: str) -> str:
+        return text
+
 
 def describe(tool_name: str, tool_input: dict) -> str:
     """Human-readable one-liner for the action, per tool type."""
