@@ -78,7 +78,7 @@ def log(action: str, passed: bool, detail: str = "") -> None:
                 "timestamp": datetime.now(timezone.utc).isoformat(),
                 "phase": "PRE-EXECUTE",
                 "tool": "Bash",
-                "action": action,
+                "action": redact(action),
                 "passed": passed,
                 "detail": detail,
                 "source": "mindful_gate_hook",
