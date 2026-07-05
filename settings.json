@@ -1,49 +1,52 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "_comment": "Reference settings for the Mindful Development gate. Hard blocking is owned by permissions.deny (engine-enforced). The PreToolUse hook is a redundant backstop + gate-trail logger. Deliberately does NOT gate git commit/push/sudo-ask so autonomous signed commits never stall. Merge selectively into ~/.claude/settings.json — do not blind-copy over an existing config.",
   "permissions": {
     "allow": [
       "Bash(zsh *)",
       "Bash(python3 *)",
       "Bash(python *)",
-      "Bash(pip3 *)",
       "Bash(git status*)",
       "Bash(git diff*)",
       "Bash(git log*)",
       "Bash(git branch*)",
+      "Bash(git add*)",
+      "Bash(git commit*)",
       "Bash(npm run *)",
       "Bash(npx wrangler *)",
-      "Bash(cat *)",
       "Bash(ls *)",
+      "Bash(cat *)",
       "Bash(head *)",
       "Bash(tail *)",
       "Bash(wc *)",
       "Bash(grep *)",
+      "Bash(rg *)",
       "Bash(find *)",
       "Bash(file *)",
       "Bash(which *)",
-      "Bash(echo *)",
+      "Bash(jq *)",
       "Read(*)"
     ],
     "deny": [
       "Bash(bash *)",
-      "Bash(rm -rf *)",
-      "Bash(rm -rf /*)",
       "Bash(sudo *)",
-      "Bash(chmod 777 *)",
-      "Bash(curl * | sh)",
-      "Bash(curl * | bash)",
-      "Bash(wget * | sh)",
-      "Bash(wget * | bash)",
-      "Bash(dd *)",
+      "Bash(rm -rf /*)",
+      "Bash(rm -rf ~*)",
+      "Bash(rm -fr /*)",
+      "Bash(rm -fr ~*)",
+      "Bash(chmod -R 777 *)",
+      "Bash(chmod 777 /*)",
+      "Bash(dd *of=/dev/*)",
       "Bash(mkfs*)",
       "Bash(:(){ :|:& };:)",
       "Bash(git push --force*)",
       "Bash(git push -f*)",
       "Read(./.env)",
       "Read(./.env.*)",
+      "Read(./**/.dev.vars)",
       "Read(./secrets/**)",
       "Read(~/.ssh/**)",
-      "Read(~/.config/mazze/env-guard.zsh)"
+      "Read(~/.gnupg/**)"
     ]
   },
   "hooks": {
@@ -51,10 +54,7 @@
       {
         "matcher": "Bash",
         "hooks": [
-          {
-            "type": "command",
-            "command": "python3 ~/.claude/hooks/mindful_gate_hook.py"
-          }
+          { "type": "command", "command": "python3 ~/.claude/hooks/mindful_gate_hook.py" }
         ]
       }
     ],
@@ -62,17 +62,12 @@
       {
         "matcher": "Bash|Write|Edit",
         "hooks": [
-          {
-            "type": "command",
-            "command": "python3 ~/.claude/hooks/mindful_log_hook.py"
-          }
+          { "type": "command", "command": "python3 ~/.claude/hooks/mindful_log_hook.py" }
         ]
       }
     ]
   },
   "env": {
-    "SHELL": "/bin/zsh",
     "CLAUDE_CODE_ENABLE_TELEMETRY": "0"
-  },
-  "alwaysThinkingEnabled": true
+  }
 }
