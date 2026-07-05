@@ -75,7 +75,7 @@ def main() -> None:
                 "timestamp": datetime.now(timezone.utc).isoformat(),
                 "phase": "POST-EXECUTE",
                 "tool": tool_name,
-                "action": describe(tool_name, tool_input),
+                "action": redact(describe(tool_name, tool_input)),
                 "passed": succeeded(tool_response),
                 "source": "mindful_log_hook",
             }) + "\n")
