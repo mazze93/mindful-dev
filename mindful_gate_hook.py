@@ -38,6 +38,15 @@ from pathlib import Path
 LOG_DIR = Path.home() / ".local" / "state" / "mindful-gate"
 LOG_FILE = LOG_DIR / "gate-trail.jsonl"
 
+# Redact secrets before they reach the trail. Import the sibling module (both
+# hooks live in the same dir); degrade to identity if unavailable.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+try:
+    from mindful_redact import redact
+except Exception:
+    def redact(text: str) -> str:
+        return text
+
 # Catastrophic, effectively-never-legitimate commands. Kept deliberately small
 # and precise; `permissions.deny` is the primary, broader gate.
 CATASTROPHIC = [
