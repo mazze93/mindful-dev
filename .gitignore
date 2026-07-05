@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Local state — the gate trail lives in ~/.local/state, never in the repo
+*.jsonl
+gate-trail*
+
+# Editor / OS cruft
+*.swp
+.idea/
