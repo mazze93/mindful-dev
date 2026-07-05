@@ -42,8 +42,8 @@ LOG_FILE = LOG_DIR / "gate-trail.jsonl"
 # and precise; `permissions.deny` is the primary, broader gate.
 CATASTROPHIC = [
     # rm -rf targeting / ~ /* ~/* $HOME (flags in any order, e.g. -rf, -fr, -r -f)
-    (re.compile(r"\brm\b(?=[^|;&]*\b-[a-z]*r[a-z]*\b)(?=[^|;&]*\b-[a-z]*f[a-z]*\b)"
-                r"[^|;&]*\s(/|~|/\*|~/\*|\$HOME)(\s|/|\*|$)"),
+    (re.compile(r"\brm\b(?=[^|;&]*\s-[a-z]*r)(?=[^|;&]*\s-[a-z]*f)"
+                r"[^|;&]*\s(/|~|\$HOME)(\s|/|\*|$)"),
      "recursive-force delete of a root/home path"),
     # classic fork bomb
     (re.compile(r":\(\)\s*\{\s*:\s*\|\s*:\s*&\s*\}\s*;\s*:"), "fork bomb"),
