@@ -218,6 +218,66 @@ class Gate:
         return False
 
 
+def _selftest() -> int:
+    """Smoke test: a passing gate runs its fn; a failing gate raises GateError."""
+    failures = 0
+
+    # 1. All gates satisfied -> execute() returns the fn's result.
+    with Gate(
+        intent="selftest: passing gate",
+        assumptions=[("dependency verified", True)],
+        tool="python",
+        rationale="pure logic, no side effects",
+        risk="low",
+        log=False,
+    ) as g:
+        g.verify("no destructive ops")
+        result = g.execute(lambda: 42)
+    if result != 42:
+        print(f"FAIL: expected 42, got {result}"); failures += 1
+    else:
+        print("ok: passing gate executed")
+
+    # 2. Unverified assumption -> execute() must raise.
+    try:
+        with Gate(
+            intent="selftest: unverified assumption",
+            assumptions=[("path exists", False)],
+            tool="python",
+            rationale="x",
+            log=False,
+        ) as g:
+            g.execute(lambda: "should not run")
+        print("FAIL: unverified assumption did not block"); failures += 1
+    except GateError:
+        print("ok: unverified assumption blocked")
+
+    # 3. medium risk without rollback -> must raise.
+    try:
+        with Gate(
+            intent="selftest: risky, no rollback",
+            tool="zsh",
+            rationale="x",
+            risk="medium",
+            log=False,
+        ) as g:
+            g.execute(lambda: "nope")
+        print("FAIL: medium risk without rollback did not block"); failures += 1
+    except GateError:
+        print("ok: medium risk without rollback blocked")
+
+    # 4. tool=bash (any case) -> must raise.
+    try:
+        with Gate(intent="selftest: bash", tool="BASH",
+                  rationale="x", log=False) as g:
+            g.execute(lambda: "nope")
+        print("FAIL: tool=bash did not block"); failures += 1
+    except GateError:
+        print("ok: tool=bash blocked")
+
+    print("PASS" if failures == 0 else f"{failures} FAILURE(S)")
+    return failures
+
+
 if __name__ == "__main__":
-    print("mindful_gate.py — import and use Gate() as a context manager")
-    print("See docstring for usage example.")
+    sys.exit(1 if _selftest() else 0)
