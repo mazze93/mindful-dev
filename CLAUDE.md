@@ -52,7 +52,7 @@ Before ANY tool execution, file modification, or shell command, you MUST complet
 
 ## Environment
 
-- Default shell: **zsh** (macOS Tahoe 26.5+, M5 Pro)
+- Default shell: **zsh** (macOS 27, Apple Silicon / M5 Pro)
 - Default scripting: **Python 3** for logic, **zsh** for system ops
 - Shell guard: `~/.config/mazze/env-guard.zsh` (source in .zshrc)
 - Gate log: `~/.local/state/mindful-gate/gate-trail.jsonl`
