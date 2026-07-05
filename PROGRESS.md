@@ -19,13 +19,15 @@ manager, and a zsh `env-guard` with safe shell defaults.
 - [x] `mindful_log_hook.py` — robust structured success detection (no more false-flag on content containing "error")
 - [x] `env-guard.zsh` — fixed malformed JSON log (now jq-built), `alias rm` bug, zsh parse issue; `nounset` left off by design; verified `zsh -n` + low-risk run
 
+- [x] `mindful_gate.py` — self-test added; `python3 mindful_gate.py` → PASS
+- [x] `CLAUDE.md` — macOS 27; clarified `bash`-as-language vs the Bash tool/runner
+- [x] `mindful_redact.py` — NEW shared secret redactor; wired into both hooks; verified no leak in trail
+- [x] canonical `settings.json` — targeted `permissions.deny` (not blanket `rm -rf *`), correct hook paths
+- [x] `README.md`
+- [x] `security.md`, `cloudflare-deploy.md` — reviewed, already sound (secret-in-log risk handled via redactor instead)
+
 ## Next
-- [ ] Improve `mindful_gate.py` (add self-test in `__main__`)
-- [ ] Fix `CLAUDE.md` (macOS 27.0 not "Tahoe 26.5"; reconcile "bash FORBIDDEN" with tool reality)
-- [ ] Tighten `security.md`, `cloudflare-deploy.md`
-- [ ] Correct the canonical `settings.json` (mindful-dev copy)
-- [ ] `README.md`
-- [ ] Push: `gh repo create --private`
+- [ ] Push mindful-dev: `gh repo create --private`
 - [ ] **Phase B** — github-mcp-gateway (secrets-scan → init → improve → push)
 - [ ] **Phase C** — global `~/.claude/settings.json` merge (backup + reversible, LAST)
 
