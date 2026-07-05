@@ -91,7 +91,7 @@ class Gate:
             Assumption(statement=s, verified=v)
             for s, v in (assumptions or [])
         ]
-        self.tool = tool
+        self.tool = tool.lower().strip()
         self.rationale = rationale
         self.risk = risk.lower()
         self.rollback = rollback
